@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dystopia_X | Ultimate Esports Battleground</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-neon: #ff003c;
+      --bg-dark: #070708;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    
+    /* Perfect Cutting Edge Clips from Original UI */
+    .clip-btn {
+      clip-path: polygon(12% 0, 100% 0, 88% 100%, 0% 100%);
+    }
+    .clip-card {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    }
+    .clip-timeline-card {
+      clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+    }
+
+    /* Cyber Glows & Grids */
+    .text-neon {
+      text-shadow: 0 0 8px rgba(255, 0, 60, 0.8), 0 0 20px rgba(255, 0, 60, 0.5);
+    }
+    .border-glow {
+      box-shadow: inset 0 0 12px rgba(255, 0, 60, 0.15), 0 0 10px rgba(255, 0, 60, 0.1);
+    }
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 0, 60, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 0, 60, 0.03) 1px, transparent 1px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #070708; }
+    ::-webkit-scrollbar-thumb { background: var(--primary-neon); }
+  </style>
+</head>
+<body class="bg-grid antialiased selection:bg-[#ff003c] selection:text-white">
+
+  <nav class="flex justify-between items-center px-6 py-4 border-b border-red-950/40 bg-[#070708]/90 backdrop-blur-md fixed w-full top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 border border-[#ff003c]/50 bg-red-950/20 flex justify-center items-center rotate-45">
+        <span class="-rotate-45 text-[#ff003c] font-bold text-lg">X</span>
+      </div>
+      <h1 class="text-2xl font-orbitron font-black tracking-[0.2em] uppercase">DYSTOPIA<span class="text-[#ff003c] text-neon">_X</span></h1>
+    </div>
+    <button class="bg-[#ff003c] text-white font-orbitron font-bold text-sm tracking-widest px-8 py-2.5 clip-btn hover:bg-white hover:text-black transition-all duration-300">
+      LOGIN
+    </button>
+  </nav>
+
+  <section class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative pt-24 overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#ff003c]/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="z-10 max-w-4xl mx-auto flex flex-col items-center">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 bg-[#ff003c] rounded-full animate-pulse"></span>
+        <p class="tracking-[0.4em] text-xs md:text-sm font-bold text-gray-400 font-orbitron">COLLEGE ESPORTS CHAMPIONSHIP</p>
+      </div>
+      
+      <h2 class="text-6xl md:text-9xl font-orbitron font-black tracking-tighter mb-6 uppercase text-white">
+        DYSTOPIA<span class="text-[#ff003c] text-neon">_X</span>
+      </h2>
+      
+      <div class="bg-black/40 border border-red-950/80 clip-timeline-card px-6 py-3.5 mb-12 backdrop-blur-sm">
+        <p class="text-gray-400 text-sm md:text-base tracking-wider">
+          ENTER THE BATTLEGROUND. <span class="text-[#ff003c] font-bold text-neon">CLAIM YOUR LEGACY.</span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3 md:gap-5 max-w-lg w-full mb-14">
+        <div class="bg-[#0b0c0e] border border-red-950/60 p-4 text-center clip-timeline-card border-glow">
+          <p id="days" class="text-3xl md:text-5xl font-orbitron font-bold text-white tracking-tight">00</p>
+          <div class="h-[1px] w-full bg-red-950/40 my-2"></div>
+          <p class="text-[#ff003c] text-[10px] md:text-xs font-bold tracking-widest">DAYS</p>
+        </div>
+        <div class="bg-[#0b0c0e] border border-red-950/60 p-4 text-center clip-timeline-card border-glow">
+          <p id="hours" class="text-3xl md:text-5xl font-orbitron font-bold text-white tracking-tight">00</p>
+          <div class="h-[1px] w-full bg-red-950/40 my-2"></div>
+          <p class="text-[#ff003c] text-[10px] md:text-xs font-bold tracking-widest">HOURS</p>
+        </div>
+        <div class="bg-[#0b0c0e] border border-red-950/60 p-4 text-center clip-timeline-card border-glow">
+          <p id="mins" class="text-3xl md:text-5xl font-orbitron font-bold text-white tracking-tight">00</p>
+          <div class="h-[1px] w-full bg-red-950/40 my-2"></div>
+          <p class="text-[#ff003c] text-[10px] md:text-xs font-bold tracking-widest">MINUTES</p>
+        </div>
+        <div class="bg-[#0b0c0e] border border-red-950/60 p-4 text-center clip-timeline-card border-glow">
+          <p id="secs" class="text-3xl md:text-5xl font-orbitron font-bold text-white tracking-tight">00</p>
+          <div class="h-[1px] w-full bg-red-950/40 my-2"></div>
+          <p class="text-[#ff003c] text-[10px] md:text-xs font-bold tracking-widest">SECONDS</p>
+        </div>
+      </div>
+
+      <button class="bg-transparent border border-[#ff003c] text-white font-orbitron font-bold text-base md:text-lg tracking-[0.2em] px-12 py-4 clip-btn hover:bg-[#ff003c] hover:shadow-[0_0_30px_rgba(255,0,60,0.4)] transition-all duration-300">
+        REGISTER SQUAD
+      </button>
+    </div>
+  </section>
+
+  <section class="py-24 px-4 max-w-6xl mx-auto relative">
+    <div class="text-center mb-16">
+      <p class="text-[#ff003c] text-xs font-bold tracking-[0.4em] uppercase mb-2">Tournament Intel</p>
+      <h2 class="text-4xl md:text-6xl font-orbitron font-black uppercase tracking-tight">The Stakes Are High</h2>
+      <div class="w-24 h-1 bg-[#ff003c] mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-[#0b0c0e] border border-red-950/40 p-8 clip-card relative group hover:border-[#ff003c]/40 transition-all duration-300">
+        <div class="w-12 h-12 border border-[#ff003c]/30 rounded-lg flex justify-center items-center bg-red-950/10 mb-6">
+          <span class="text-[#ff003c] text-2xl font-bold">🏆</span>
+        </div>
+        <p class="text-gray-500 font-bold tracking-widest text-xs mb-3">PRIZE SPECIFICATIONS</p>
+        <p class="text-2xl font-orbitron font-bold mb-1 tracking-wide">BGMI &bull; <span class="text-white">₹2,000</span></p>
+        <p class="text-2xl font-orbitron font-bold text-[#ff003c] tracking-wide">FREE FIRE &bull; <span>₹1,100</span></p>
+      </div>
+
+      <div class="bg-[#0b0c0e] border border-red-950/40 p-8 clip-card relative group hover:border-[#ff003c]/40 transition-all duration-300">
+        <div class="w-12 h-12 border border-[#ff003c]/30 rounded-lg flex justify-center items-center bg-red-950/10 mb-6">
+          <span class="text-[#ff003c] text-xl font-bold">📅</span>
+        </div>
+        <p class="text-gray-500 font-bold tracking-widest text-xs mb-3">SCHEDULED TIME</p>
+        <p class="text-3xl font-orbitron font-bold text-white tracking-wide mb-1">COMING SOON</p>
+        <p class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Brackets freeze 72 hrs before launch</p>
+      </div>
+
+      <div class="bg-[#0b0c0e] border border-red-950/40 p-8 clip-card relative group hover:border-[#ff003c]/40 transition-all duration-300">
+        <div class="w-12 h-12 border border-[#ff003c]/30 rounded-lg flex justify-center items-center bg-red-950/10 mb-6">
+          <span class="text-[#ff003c] text-xl font-bold">🎫</span>
+        </div>
+        <p class="text-gray-500 font-bold tracking-widest text-xs mb-3">ACCESS PASS</p>
+        <p class="text-4xl font-orbitron font-black text-white tracking-wide">₹199<span class="text-xs text-gray-400 font-normal ml-2">/ SQUAD ENTRY</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-[#040405] border-t border-b border-red-950/30 relative">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl md:text-6xl font-orbitron font-black tracking-tight uppercase">
+          TOURNAMENT <span class="text-[#ff003c] text-neon">PROGRESSION</span>
+        </h2>
+        <p class="text-gray-500 text-xs tracking-[0.3em] uppercase mt-3 font-semibold">The road to the grand stage</p>
+      </div>
+
+      <div class="relative border-l border-dashed border-[#ff003c]/40 ml-4 md:ml-1/2 md:translate-x-[-0.5px] flex flex-col gap-16 pl-8 md:pl-0">
+        
+        <div class="relative w-full md:flex md:justify-start md:pr-16">
+          <div class="absolute -left-[41px] md:left-1/2 md:-translate-x-1/2 top-4 w-12 h-12 bg-[#070708] border border-[#ff003c] rounded-full flex justify-center items-center z-10 box-glow-red">
+            <span class="text-base">⚔️</span>
+          </div>
+          
+          <div class="bg-[#0b0c0e] border border-red-950/40 p-6 w-full md:w-[400px] ml-auto clip-timeline-card cursor-pointer hover:bg-[#111317] transition-all duration-200" onclick="toggleDropdown('intel-qualifiers')">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-2xl font-orbitron font-bold tracking-wide">QUALIFIERS</h3>
+              <span class="bg-[#ff003c]/10 border border-[#ff003c]/40 text-[#ff003c] text-[10px] font-bold px-2.5 py-0.5 rounded-sm uppercase tracking-wider">STAGE 01</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4 font-medium">Top 10 Squads advance directly into the Semi-Finals.</p>
+            <div class="h-[1px] w-full bg-red-950/30 mb-3"></div>
+            <p class="text-gray-500 text-xs font-bold uppercase tracking-widest flex items-center justify-between">
+              <span>Click for map configuration</span> 
+              <span class="text-base text-[#ff003c]">&darr;</span>
+            </p>
+
+            <div id="intel-qualifiers" class="hidden mt-4 pt-4 border-t border-red-950/40">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-black/60 border border-red-950/50 p-3 rounded-lg">
+                  <p class="text-[10px] text-gray-500 font-bold tracking-wider">BGMI ARENA</p>
+                  <p class="font-bold text-base font-orbitron text-white">SANHOK</p>
+                  <p class="text-[10px] text-[#ff003c] font-bold mt-2">10 SQUADS MAX</p>
+                </div>
+                <div class="bg-black/60 border border-red-950/50 p-3 rounded-lg">
+                  <p class="text-[10px] text-gray-500 font-bold tracking-wider">FREE FIRE ARENA</p>
+                  <p class="font-bold text-base font-orbitron text-white">PURGATORY</p>
+                  <p class="text-[10px] text-[#ff003c] font-bold mt-2">6 SQUADS MAX</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative w-full md:flex md:justify-end md:pl-16">
+          <div class="absolute -left-[41px] md:left-1/2 md:-translate-x-1/2 top-4 w-12 h-12 bg-[#070708] border border-[#ff003c] rounded-full flex justify-center items-center z-10 box-glow-red">
+            <span class="text-base text-[#ff003c]">💀</span>
+          </div>
+          
+          <div class="bg-[#0b0c0e] border border-red-950/40 p-6 w-full md:w-[400px] clip-timeline-card cursor-pointer hover:bg-[#111317] transition-all duration-200" onclick="toggleDropdown('intel-semis')">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="text-2xl font-orbitron font-bold tracking-wide">SEMI FINAL</h3>
+              <span class="bg-[#ff003c]/10 border border-[#ff003c]/40 text-[#ff003c] text-[10px] font-bold px-2.5 py-0.5 rounded-sm uppercase tracking-wider">STAGE 02</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4 font-medium">Top 4 Squads secure global tickets to the Finals layout.</p>
+            <div class="h-[1px] w-full bg-red-950/30 mb-3"></div>
+            <p class="text-gray-500 text-xs font-bold uppercase tracking-widest flex items-center justify-between">
+              <span>Click for map configuration</span> 
+              <span class="text-base text-[#ff003c]">&darr;</span>
+            </p>
+
+            <div id="intel-semis" class="hidden mt-4 pt-4 border-t border-red-950/40">
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-black/60 border border-red-950/50 p-3 rounded-lg">
+                  <p class="text-[10px] text-gray-500 font-bold tracking-wider">BGMI ARENA</p>
+                  <p class="font-bold text-base font-orbitron text-white">ERANGEL</p>
+                </div>
+                <div class="bg-black/60 border border-red-950/50 p-3 rounded-lg">
+                  <p class="text-[10px] text-gray-500 font-bold tracking-wider">FREE FIRE ARENA</p>
+                  <p class="font-bold text-base font-orbitron text-white">BERMUDA</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative w-full md:flex md:justify-start md:pr-16">
+          <div class="absolute -left-[41px] md:left-1/2 md:-translate-x-1/2 top-4 w-12 h-12 bg-[#ff003c] rounded-full flex justify-center items-center z-10 box-glow-red">
+            <span class="text-base text-white">🏆</span>
+          </div>
+          
+          <div class="bg-[#0b0c0e] border border-[#ff003c]/50 p-6 w-full md:w-[400px] ml-auto clip-timeline-card border-glow">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="text-2xl font-orbitron font-black tracking-wide text-white">GRAND FINAL</h3>
+              <span class="bg-[#ff003c] text-white text-[9px] font-black px-2 py-0.5 rounded-sm uppercase tracking-widest">SHOWDOWN</span>
+            </div>
+            <p class="text-gray-400 text-sm font-semibold tracking-wider uppercase text-[#ff003c]">THE ULTIMATE CHAMPION TAKES ALL</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 px-4 max-w-4xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-[#ff003c] text-xs font-bold tracking-[0.4em] uppercase mb-2">CRITICAL COMPLIANCE</p>
+      <h2 class="text-4xl md:text-5xl font-orbitron font-black uppercase tracking-tight">TOURNAMENT RULEBOOK</h2>
+      <div class="w-16 h-1 bg-[#ff003c] mx-auto mt-3"></div>
+    </div>
+
+    <div class="bg-[#0b0c0e] border border-red-950/40 rounded-xl p-2 md:p-6">
+      
+      <div class="border-b border-red-950/30">
+        <button class="w-full flex justify-between items-center py-5 px-4 text-left group" onclick="toggleDropdown('rule-1')">
+          <div class="flex items-center gap-5">
+            <span class="text-[#ff003c] font-orbitron font-black text-xl tracking-tighter">01</span>
+            <span class="text-base md:text-lg font-bold tracking-wide group-hover:text-[#ff003c] transition-colors">No Emulators Allowed</span>
+          </div>
+          <span class="text-gray-600 text-sm font-bold tracking-widest">&darr;</span>
+        </button>
+        <div id="rule-1" class="hidden px-4 pb-5 pl-12 text-sm text-gray-400 leading-relaxed">
+          Strictly mobile-only execution. Any team caught deploying setup structures through PC emulators, mapping layouts, or hack injection devices will face permanent termination instantly.
+        </div>
+      </div>
+
+      <div class="border-b border-red-950/30">
+        <button class="w-full flex justify-between items-center py-5 px-4 text-left group" onclick="toggleDropdown('rule-2')">
+          <div class="flex items-center gap-5">
+            <span class="text-[#ff003c] font-orbitron font-black text-xl tracking-tighter">02</span>
+            <span class="text-base md:text-lg font-bold tracking-wide group-hover:text-[#ff003c] transition-colors">Anti-Cheat System Compliance</span>
+          </div>
+          <span class="text-gray-600 text-sm font-bold tracking-widest">&darr;</span>
+        </button>
+        <div id="rule-2" class="hidden px-4 pb-5 pl-12 text-sm text-gray-400 leading-relaxed">
+          Zero tolerance for script modifications, file injections, dynamic point exploits, or positioning cross-teaming hacks. Admin monitoring tool scripts are permanently active.
+        </div>
+      </div>
+
+      <div class="border-b border-red-950/30">
+        <button class="w-full flex justify-between items-center py-5 px-4 text-left group" onclick="toggleDropdown('rule-3')">
+          <div class="flex items-center gap-5">
+            <span class="text-[#ff003c] font-orbitron font-black text-xl tracking-tighter">03</span>
+            <span class="text-base md:text-lg font-bold tracking-wide group-hover:text-[#ff003c] transition-colors">Fair Play Matrix</span>
+          </div>
+          <span class="text-gray-600 text-sm font-bold tracking-widest">&darr;</span>
+        </button>
+        <div id="rule-3" class="hidden px-4 pb-5 pl-12 text-sm text-gray-400 leading-relaxed">
+          Intentionally throwing positions or forming secret coordination channels with parallel squads will lock you out of all future dynamic Dystopia events matrix.
+        </div>
+      </div>
+
+      <div>
+        <button class="w-full flex justify-between items-center py-5 px-4 text-left group" onclick="toggleDropdown('rule-4')">
+          <div class="flex items-center gap-5">
+            <span class="text-[#ff003c] font-orbitron font-black text-xl tracking-tighter">04</span>
+            <span class="text-base md:text-lg font-bold tracking-wide group-hover:text-[#ff003c] transition-colors">Squad Identity Requirements</span>
+          </div>
+          <span class="text-gray-600 text-sm font-bold tracking-widest">&darr;</span>
+        </button>
+        <div id="rule-4" class="hidden px-4 pb-5 pl-12 text-sm text-gray-400 leading-relaxed">
+          Schedules demand 4 standard line-up configurations. A single backup player substitute is permitted only if declared on the cloud forms before server closure.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // 1. Dynamic Countdown System (Target: April 11, 2026)
+    const targetEpoch = new Date("April 11, 2026 00:00:00").getTime();
+
+    const runCountdown = () => {
+      const liveEpoch = new Date().getTime();
+      const difference = targetEpoch - liveEpoch;
+
+      if (difference <= 0) {
+        clearInterval(clockInterval);
+        return;
+      }
+
+      const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = d < 10 ? '0' + d : d;
+      document.getElementById("hours").innerText = h < 10 ? '0' + h : h;
+      document.getElementById("mins").innerText = m < 10 ? '0' + m : m;
+      document.getElementById("secs").innerText = s < 10 ? '0' + s : s;
+    };
+    const clockInterval = setInterval(runCountdown, 1000);
+    runCountdown(); // Run instantly on load
+
+    // 2. High Performance Toggle Matrix
+    function toggleDropdown(targetId) {
+      const container = document.getElementById(targetId);
+      if (container.classList.contains('hidden')) {
+        container.classList.remove('hidden');
+      } else {
+        box = container.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
